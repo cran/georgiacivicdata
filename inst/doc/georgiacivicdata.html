@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Get started with georgiacivicdata</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Get started with georgiacivicdata</h1>
+
+
+
+<!-- This vignette is precomputed: edit georgiacivicdata.Rmd.orig and run
+vignettes/precompile.R. It calls the live API, which CRAN builds can't. -->
+<p>georgiacivicdata reads the <a href="https://georgiacivicdata.org">Georgia Civic Data</a> API: cleaned
+public data about Georgia’s schools and communities. The <a href="https://georgiacivicdata.org/r/">home page</a> walks through the
+basic workflow (search for a dataset, read its columns, get its rows,
+plot them and cite them) with Fulton County’s graduation rate. This
+article covers what that example leaves out: how to narrow the catalog,
+how names and filters work, and the rules of the data that are easy to
+get wrong.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(georgiacivicdata)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
+<div id="browse-the-catalog" class="section level2">
+<h2>Browse the catalog</h2>
+<p><code>gcd_datasets()</code> is the whole catalog, one row per
+dataset. Every argument narrows it on the server:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>catalog <span class="ot">&lt;-</span> <span class="fu">gcd_datasets</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">count</span>(catalog, main_topic, kind)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 x 3</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;   main_topic  kind         n</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;    &lt;int&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 1 census      table       28</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 2 education   geometry     2</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 3 education   table       61</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 4 health      table       62</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 5 immigration table       23</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="fu">gcd_datasets</span>(<span class="at">main_topic =</span> <span class="st">&quot;education&quot;</span>, <span class="at">level =</span> <span class="st">&quot;districts&quot;</span>, <span class="at">year =</span> <span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="fu">select</span>(name, title)</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; # A tibble: 51 x 2</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;    name                                     title                               </span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;                                    &lt;chr&gt;                               </span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;  1 ccrpi_content_mastery                    CCRPI Content Mastery               </span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;  2 ccrpi_graduation_rate                    High School Graduation Rates        </span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;  3 ccrpi_progress                           CCRPI Progress                      </span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;  4 ccrpi_readiness                          CCRPI Readiness                     </span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt;  5 ccrpi_scoring_by_component               CCRPI Scores and Components         </span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt;  6 enrollment_by_grade                      Enrollment by Grade Level (Fall and~</span></span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt;  7 enrollment_march_gender_race_ethnicity   March Enrollment by Race and Gender </span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt;  8 enrollment_october_disability            Special Education Enrollment by Dis~</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt;  9 enrollment_october_gender_race_ethnicity October Enrollment by Race and Gend~</span></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt; 10 free_reduced_lunch                       Free and Reduced-Price Lunch Eligib~</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt; # i 41 more rows</span></span></code></pre></div>
+</div>
+<div id="read-a-datasets-notes" class="section level2">
+<h2>Read a dataset’s notes</h2>
+<p><code>gcd_describe()</code> prints what a dataset holds, where it
+comes from, its years and detail levels, the columns that identify a row
+(its <em>grain</em>) and the notes its data contract declares:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">gcd_describe</span>(<span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; -- Four-Year Cohort Graduation Rate (graduation_rate_4_year_cohort) ------------</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; Share of the four-year high school cohort that graduated, by school, district,</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; and state and demographic subgroup, 2004-2025.</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; Source: Governor&#39;s Office of Education and Workforce Strategy (GOEWS, formerly</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; GOSA)</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; Years: 2004-2025</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; Detail levels: districts, schools (default), states</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; Grain: year, district_code, school_code, demographic</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; Key metric: graduation_rate</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; Columns: 7, plus 6 joined name columns (see `$columns`); filters: 18 (see</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; `$filters`)</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; -- Notes -----------------------------------------------------------------------</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; * Missing values: NA means suppressed (small counts), not zero; zeros are real</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;   from 2010 on.</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; * Limitations: 2004-2010 figures predate Georgia&#39;s adoption of the federal</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;   four-year adjusted-cohort methodology (ACGR, first reported 2011) and use the</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;   state&#39;s earlier leaver-based rate; the 2010-&gt;2011 state rate drop (~81% to</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;   ~67%) is a methodology break, not a real decline &lt;U+2014&gt; do not trend across it.</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;   Suppressed cells are NULL (not zero) from 2010 onward, but 2004-2009 sources</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt;   use literal ZEROS for suppressed cells &lt;U+2014&gt; a zero rate/count in those years may</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;   be real or suppressed and cannot be distinguished; treat very small cohorts</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt;   in 2004-2009 with caution. num_cohort is NULL for every row in 2012-2016 (the</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt;   source publishes no denominator in those years). The 2004 file lists every</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt;   public school, including elementary and middle schools with no graduating</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;   cohort, so 1,703 of its 2,037 all-students school rows have no graduate count</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt;   or rate; from 2005 only schools with a graduating cohort are listed (344 in</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt;   2005). School rows do not always sum to the published district row: of the</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;   42,815 district rows (all subgroups) with a published num_graduates and at</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt;   least one published school value, 468 publish a district num_graduates below</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt;   the sum of its school rows, 49 of them among the 4,039 all-students rows</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt;   (source-published, 2005-2025; e.g. 2016 Whitfield 709 vs 810, 2014 Richmond</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt;   economically_disadvantaged 582 vs 1,286) &lt;U+2014&gt; use the official district/state</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt;   rows for rollups rather than summing school rows. economically_disadvantaged</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt;   is not a like-for-like group across years. Statewide it is 55-56% of the</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt;   cohort in 2017-2021, then 47% (2022), 53% (2023), 61% (2024) and 66% (2025),</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt;   and district coding shifts: Cobb County puts 98% of its 2021 cohort in the</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt;   group (36-38% in 2017-2020 and 2023, 20% in 2022) and under 2% of its</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a><span class="co">#&gt;   graduates in 2011, 2012 and 2014, and districts with 100+ graduates that</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a><span class="co">#&gt;   report 10% or less of them in the group or suppress it number 6-11 a year in</span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a><span class="co">#&gt;   2021-2023 (0-2 a year in 2016-2020). GOEWS does not document these shifts.</span></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="co">#&gt;   The group&#39;s graduation rate moves when its membership does, so check its</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a><span class="co">#&gt;   share of the cohort before comparing it across years or districts. The race</span></span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a><span class="co">#&gt;   axis uses the combined asian_pacific_islander bucket &lt;U+2014&gt; not comparable</span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="co">#&gt;   row-for-row with split-convention topics without aggregating those topics&#39;</span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co">#&gt;   asian + pacific_islander rows at query time. State rows have NULL</span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">#&gt;   district_code and school_code; district rows have NULL school_code.</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">#&gt; * Series break in 2011: From 2011 Georgia reports the federal four-year</span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">#&gt;   adjusted-cohort graduation rate, while 2004-2010 use the state&#39;s earlier</span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">#&gt;   leaver-based count, so the state rate falls from 0.808 (2010) to 0.675 (2011)</span></span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">#&gt;   and the cohort rises from 113,364 to 131,012 because the method changed, not</span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">#&gt;   because fewer students graduated.</span></span></code></pre></div>
+<p>Some categorical columns have no total. <code>gcd_describe()</code>
+lists them under <strong>“Pick one value of”</strong>: for example,
+<code>grade_cluster</code> and <code>subject</code> in
+<code>ccrpi_content_mastery</code>, whose values must not be mixed in
+one summary.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">gcd_describe</span>(<span class="st">&quot;ccrpi_content_mastery&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>d<span class="sc">$</span>filters <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="fu">filter</span>(kind <span class="sc">==</span> <span class="st">&quot;categorical&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="fu">select</span>(param, has_total, requires_single_value)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 x 3</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;   param           has_total requires_single_value</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;           &lt;lgl&gt;     &lt;lgl&gt;                </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 1 grade_cluster   FALSE     TRUE                 </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; 2 assessment_type FALSE     FALSE                </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; 3 subject         FALSE     TRUE                 </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 4 ccrpi_flag      FALSE     FALSE</span></span></code></pre></div>
+</div>
+<div id="filter-by-name-or-by-code" class="section level2">
+<h2>Filter by name or by code</h2>
+<p>Name a district, school or county and the package turns it into a
+code. Names match exactly, ignoring case, accents and a trailing
+“County”, and former names work too:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">gcd_rows</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">district =</span> <span class="st">&quot;Fulton County&quot;</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">school =</span> <span class="st">&quot;Riverwood High School&quot;</span>,   <span class="co"># a former name</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">demographic =</span> <span class="st">&quot;all&quot;</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">year =</span> <span class="dv">2021</span><span class="sc">:</span><span class="dv">2025</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="fu">select</span>(year, district_code, school_code, school_name, graduation_rate)</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; i Demographic groups overlap across categories and may overlap within a</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt;   category (active_duty can be a subset of military_connected). Read the</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;   dataset&#39;s definitions and non_additive declarations. Use the published `all`</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;   total when available, never add it to its subgroups. Counts reconcile only</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;   for complete, disjoint groups; subgroup rates generally do not add to the</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;   overall rate.</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 x 5</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt;    year district_code school_code school_name                    graduation_rate</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;                                    &lt;dbl&gt;</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; 1  2021 660           3066        Riverwood International Chart~           0.934</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; 2  2022 660           3066        Riverwood International Chart~           0.975</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 3  2023 660           3066        Riverwood International Chart~           0.969</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 4  2024 660           3066        Riverwood International Chart~           0.988</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 5  2025 660           3066        Riverwood International Chart~           0.971</span></span></code></pre></div>
+<p>A name that matches more than one place stops with the candidates
+instead of guessing. “Eastside Elementary School” is in several
+districts, and Fulton County has an old and a new “Milton High
+School”:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">gcd_rows</span>(<span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>, <span class="at">school =</span> <span class="st">&quot;Milton High School&quot;</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>         <span class="at">district =</span> <span class="st">&quot;Fulton County&quot;</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; Error in `gcd_rows()`:</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; ! &quot;Milton High School&quot; matches more than one school.</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; i Use `school_id` with one &quot;DISTRICT-SCHOOL&quot; code.</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; * 660-0106: Milton High School (Fulton County, active)</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; * 660-2060: Milton High School (Fulton County, inactive)</span></span></code></pre></div>
+<p>Codes work everywhere names do. A school is identified by its
+district and school codes together, written
+<code>&quot;DISTRICT-SCHOOL&quot;</code> in <code>school_id</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">gcd_rows</span>(<span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>, <span class="at">school_id =</span> <span class="st">&quot;660-0106&quot;</span>,</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>         <span class="at">demographic =</span> <span class="st">&quot;all&quot;</span>, <span class="at">year =</span> <span class="dv">2025</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="fu">select</span>(year, school_code, school_name, num_graduates, num_cohort, graduation_rate)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 x 6</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;    year school_code school_name        num_graduates num_cohort graduation_rate</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;       &lt;chr&gt;                      &lt;int&gt;      &lt;int&gt;           &lt;dbl&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 1  2025 0106        Milton High School           502        522           0.962</span></span></code></pre></div>
+</div>
+<div id="years-and-detail-levels" class="section level2">
+<h2>Years and detail levels</h2>
+<p><code>year = 2021:2025</code> asks for a range;
+<code>year = c(2015, 2025)</code> asks for those two years only. Each
+call returns one <strong>detail level</strong>: schools, districts,
+states, counties or tracts, whatever the dataset publishes. The default
+is the finest level (counties for Census datasets). Columns that would
+be empty at a level are left out:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>state <span class="ot">&lt;-</span> <span class="fu">gcd_rows</span>(<span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>, <span class="at">detail =</span> <span class="st">&quot;states&quot;</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                  <span class="at">demographic =</span> <span class="st">&quot;all&quot;</span>, <span class="at">year =</span> <span class="fu">c</span>(<span class="dv">2015</span>, <span class="dv">2025</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>state</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 x 7</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;    year demographic demographic_label demographic_category num_graduates</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;       &lt;chr&gt;             &lt;chr&gt;                        &lt;int&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; 1  2015 all         All               aggregate                    98465</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; 2  2025 all         All               aggregate                   123911</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; # i 2 more variables: num_cohort &lt;int&gt;, graduation_rate &lt;dbl&gt;</span></span></code></pre></div>
+<p>To combine levels, call once per level and bind the rows.</p>
+</div>
+<div id="what-na-means" class="section level2">
+<h2>What <code>NA</code> means</h2>
+<p>A missing metric usually means the value was
+<strong>suppressed</strong> to protect privacy (small counts),
+<strong>not zero</strong>. The schema’s <code>null_semantics</code> says
+which, and <code>gcd_rows()</code> prints the API’s advisory when a
+result holds suppressed values:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>small <span class="ot">&lt;-</span> <span class="fu">gcd_rows</span>(<span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>, <span class="at">district =</span> <span class="st">&quot;Appling County&quot;</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>                  <span class="at">year =</span> <span class="dv">2024</span>, <span class="at">detail =</span> <span class="st">&quot;districts&quot;</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; i This result contains NULL metric cells, which mean the value was SUPPRESSED</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;   (small counts), not zero — do not report or chart a NULL as 0 (see</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;   null_semantics and each column&#39;s null_meaning).</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; i Demographic groups overlap across categories and may overlap within a</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt;   category (active_duty can be a subset of military_connected). Read the</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;   dataset&#39;s definitions and non_additive declarations. Use the published `all`</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;   total when available, never add it to its subgroups. Counts reconcile only</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   for complete, disjoint groups; subgroup rates generally do not add to the</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   overall rate.</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; i `district_census_id` is a 5-digit Census school-district code, NOT a county</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt;   FIPS, and a district is not 1:1 with a county — do not map these district</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt;   rows as counties.</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>small <span class="sc">|&gt;</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>  <span class="fu">select</span>(demographic, num_graduates, num_cohort, graduation_rate)</span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; # A tibble: 18 x 4</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt;    demographic                    num_graduates num_cohort graduation_rate</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;                                  &lt;int&gt;      &lt;int&gt;           &lt;dbl&gt;</span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt;  1 active_duty                               NA         NA          NA    </span></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt;  2 all                                      225        240           0.938</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt;  3 asian_pacific_islander                    NA         NA          NA    </span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt;  4 black                                     57         62           0.919</span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt;  5 economically_disadvantaged               225        240           0.938</span></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt;  6 english_learners                          13         14           0.929</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt;  7 female                                   111        114           0.974</span></span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="co">#&gt;  8 foster_care                               NA         NA          NA    </span></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co">#&gt;  9 hispanic                                  42         44           0.954</span></span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="co">#&gt; 10 homeless                                  NA         NA          NA    </span></span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a><span class="co">#&gt; 11 male                                     114        126           0.905</span></span>
+<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a><span class="co">#&gt; 12 migrant                                   18         20           0.9  </span></span>
+<span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a><span class="co">#&gt; 13 multiracial                               NA         NA          NA    </span></span>
+<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a><span class="co">#&gt; 14 native_american                           NA         NA          NA    </span></span>
+<span id="cb9-34"><a href="#cb9-34" tabindex="-1"></a><span class="co">#&gt; 15 not_economically_disadvantaged            NA         NA          NA    </span></span>
+<span id="cb9-35"><a href="#cb9-35" tabindex="-1"></a><span class="co">#&gt; 16 students_with_disabilities                25         31           0.807</span></span>
+<span id="cb9-36"><a href="#cb9-36" tabindex="-1"></a><span class="co">#&gt; 17 students_without_disabilities            200        209           0.957</span></span>
+<span id="cb9-37"><a href="#cb9-37" tabindex="-1"></a><span class="co">#&gt; 18 white                                    119        127           0.937</span></span></code></pre></div>
+<p>The advisories stay with the result in
+<code>gcd_meta(small)$advisories</code>; <code>quiet = TRUE</code> (or
+<code>options(gcd.quiet = TRUE)</code>) silences the messages.</p>
+</div>
+<div id="totals-beside-subgroups" class="section level2">
+<h2>Totals beside subgroups</h2>
+<p>Nothing is pinned by default, so a result holds the <code>all</code>
+total beside every subgroup, and subgroups from different categories
+overlap (a student is in a race group, a gender group and an economic
+group at once). Never add them up:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>fulton <span class="ot">&lt;-</span> <span class="fu">gcd_rows</span>(<span class="st">&quot;graduation_rate_4_year_cohort&quot;</span>, <span class="at">district =</span> <span class="st">&quot;Fulton County&quot;</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>                   <span class="at">detail =</span> <span class="st">&quot;districts&quot;</span>, <span class="at">year =</span> <span class="dv">2025</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>fulton <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>    <span class="at">published_total =</span> num_cohort[demographic <span class="sc">==</span> <span class="st">&quot;all&quot;</span>],</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>    <span class="at">sum_of_every_row =</span> <span class="fu">sum</span>(num_cohort, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>  )</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 x 2</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;   published_total sum_of_every_row</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;             &lt;int&gt;            &lt;int&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; 1            7934            39902</span></span></code></pre></div>
+<p>Use the published <code>all</code> row for totals, and filter one
+category (<code>demographic_category = &quot;race&quot;</code>) to compare
+groups.</p>
+</div>
+<div id="which-values-exist-gcd_values" class="section level2">
+<h2>Which values exist: <code>gcd_values()</code></h2>
+<p>When a filter returns nothing, <code>gcd_values()</code> shows which
+combinations exist under the other filters, with row counts, without
+downloading rows:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">gcd_values</span>(<span class="st">&quot;ccrpi_content_mastery&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;grade_cluster&quot;</span>, <span class="st">&quot;subject&quot;</span>),</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>           <span class="at">year =</span> <span class="dv">2025</span>, <span class="at">detail =</span> <span class="st">&quot;districts&quot;</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 11 x 3</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;    grade_cluster subject               n_rows</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;         &lt;chr&gt;                  &lt;int&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt;  1 elementary    english_language_arts   2340</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;  2 elementary    mathematics             2340</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;  3 elementary    science                 2340</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt;  4 high          english_language_arts   2340</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt;  5 high          mathematics             2340</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt;  6 high          science                 2340</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt;  7 high          social_studies          2340</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt;  8 middle        english_language_arts   2340</span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt;  9 middle        mathematics             2340</span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt; 10 middle        science                 2340</span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt; 11 middle        social_studies          2340</span></span></code></pre></div>
+</div>
+<div id="lookup-tables" class="section level2">
+<h2>Lookup tables</h2>
+<p>There are six lookup tables: <code>districts</code>,
+<code>schools</code>, <code>counties</code>, <code>tracts</code>,
+<code>block_groups</code> and <code>demographics</code>.
+<code>gcd_dimension()</code> returns any of them. <strong>School codes
+repeat across districts</strong>, so join schools on
+<code>district_code</code> and <code>school_code</code> together, never
+<code>school_code</code> alone:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">gcd_dimension</span>(<span class="st">&quot;schools&quot;</span>, <span class="at">columns =</span> <span class="fu">c</span>(<span class="st">&quot;district_code&quot;</span>, <span class="st">&quot;school_code&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="fu">count</span>(school_code, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 x 2</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   school_code     n</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;int&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; 1 8010          198</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; 2 8012          175</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 3 8013          166</span></span></code></pre></div>
+</div>
+<div id="caching" class="section level2">
+<h2>Caching</h2>
+<p>Metadata (the catalog, schemas and lookup tables) is cached for the R
+session. Rows can also be cached on disk, if you ask:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">gcd.cache =</span> <span class="cn">TRUE</span>)   <span class="co"># or cache = TRUE in gcd_rows()</span></span></code></pre></div>
+<p>Cached responses are kept with their <code>ETag</code> in
+<code>tools::R_user_dir(&quot;georgiacivicdata&quot;, &quot;cache&quot;)</code>, and each
+repeat asks the server whether the data changed: an unchanged answer
+reuses the saved copy without downloading, and a new data release
+downloads afresh (a response the server marks fresh, for five minutes,
+is reused without asking). <code>gcd_cache_clear()</code> empties both
+caches.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
